@@ -1,49 +1,4 @@
-const sentences = [
-    {
-        lines: [
-            {
-                words: [
-                    {
-                        symbols: [
-                            { glyph: "𒀭", translit: "an" },
-                            { glyph: "𒂗", translit: "en" }
-                        ],
-                    },
-                    {
-                        symbols: [
-                            { glyph: "𒆠", translit: "ki" },
-                            { glyph: "𒁕", translit: "da" }
-                        ],
-                    }
-                ]
-            },
-            {
-                words: [
-                    {
-                        symbols: [
-                            { glyph: "𒀭", translit: "an" },
-                            { glyph: "𒈗", translit: "lugal" }
-                        ],
-                    }
-                ]
-            }
-        ],
-        translation: [
-            {
-                text: "god",
-                fromWords: [{ line: 0, word: 0 }]
-            },
-            {
-                text: "earth",
-                fromWords: [{ line: 0, word: 1 }]
-            },
-            {
-                text: "king of heaven",
-                fromWords: [{ line: 1, word: 0 }]
-            }
-        ]
-    }
-]
+let sentences = [];
 
 function render(highlightPosition) {
     const container = document.getElementById("container");
@@ -70,7 +25,16 @@ function render(highlightPosition) {
                 const glyphBlock = document.createElement("div");
                 glyphBlock.className = "glyph-block";
 
-                word.symbols.forEach((sym, idx) => {
+                const glyphs = word.glyphs.split(' ');
+                const translits = word.translit.split(' ');
+
+                if (glyphs.length != translits.length) {
+                    console.error(`bad word combo in line ${lineIndex}, word ${wordIndex}`)
+                    alert(`bad word combo in line ${lineIndex}, word ${wordIndex}`)
+                    return
+                }
+
+                for (let idx = 0; idx < glyphs.length; idx++) {
                     const pair = document.createElement("div");
                     pair.className = "glyph-pair";
                     pair.dataset.sentence = sIndex;
@@ -80,16 +44,16 @@ function render(highlightPosition) {
 
                     const glyphSpan = document.createElement("span");
                     glyphSpan.className = "glyph";
-                    glyphSpan.textContent = sym.glyph;
+                    glyphSpan.textContent = glyphs[idx];
 
                     const translitSpan = document.createElement("span");
                     translitSpan.className = "translit";
-                    translitSpan.textContent = sym.translit + (idx < word.symbols.length - 1 ? "-" : "");
+                    translitSpan.textContent = translits[idx] + (idx < glyphs.length - 1 ? "-" : "");
 
                     pair.appendChild(glyphSpan);
                     pair.appendChild(translitSpan);
                     glyphBlock.appendChild(pair);
-                });
+                }
 
                 wordDiv.appendChild(glyphBlock);
                 lineDiv.appendChild(wordDiv);
@@ -176,11 +140,13 @@ function highlightCurrent(position) {
 
     document.querySelectorAll(".highlight").forEach(el => el.classList.remove("highlight"));
 
+    const numGlyphs = currentWord.glyphs.split(' ').length
     // Highlight glyph pairs for the current word
-    currentWord.symbols.forEach((_, idx) => {
+    for (let idx = 0; idx < numGlyphs; idx++) {
         document.querySelectorAll(`[data-sentence="${position.sentenceIndex}"][data-line="${position.lineIndex}"][data-word="${position.wordIndex}"][data-index="${idx}"]`)
             .forEach(el => el.classList.add("highlight"));
-    });
+    }
+
 
     // Highlight any translation spans that reference this word
     sentence.translation.forEach((t, tIndex) => {
@@ -191,4 +157,19 @@ function highlightCurrent(position) {
     });
 }
 
-render();
+// load sentences from filepath (url)
+async function loadSentences(filepath) {
+    console.log(`loading ${filepath}`)
+    const file = await fetch(filepath)
+    const json = await file.json();
+    sentences = json;
+    console.log(sentences)
+    render();
+}
+
+async function init() {
+    // load the sample text first
+    await loadSentences('godkingtest.json');
+}
+
+init();

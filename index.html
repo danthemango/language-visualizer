@@ -10,6 +10,15 @@
 <div id="container"></div>
 <button onclick="nextWord()">Next</button>
 
+<label for="text-select">Choose a text:</label>
+
+<div style="margin-top: 5px">
+  <select name="text" id="text-select" onchange="loadSentences(this.value)">
+    <option value="godkingtest.json">godkingtest</option>
+    <option value="letter-nanni-to-eanasir.json">Ea Nasir Complaint</option>
+  </select>
+</div>
+
 <script src="index.js"></script>
 
 </body>
