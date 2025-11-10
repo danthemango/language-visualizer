@@ -1,6 +1,6 @@
-body { font-family: sans-serif; }
-.row { display: flex; margin-bottom: 10px; }
-.column { flex: 1; padding: 5px; }
-.highlight { background-color: #ff9a9a; }
-.glyph, .translit { display: inline-block; width: 30px; text-align: center; }
-.translation { white-space: nowrap; }
+.line { display: flex; margin-bottom: 20px; }
+.glyph-block { display: flex; flex-direction: row; gap: 10px; }
+.glyph-pair { display: flex; flex-direction: column; align-items: center; }
+.glyph, .translit { font-size: 20px; text-align: center; }
+.translation { margin-left: 20px; white-space: nowrap; }
+.highlight { background-color: yellow; }

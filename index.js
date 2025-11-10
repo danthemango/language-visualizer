@@ -47,47 +47,46 @@ function render() {
 
   for (let i = 0; i < linesToShow && i < sumerianPhrase.lines.length; i++) {
     const line = sumerianPhrase.lines[i];
-    const row = document.createElement("div");
-    row.className = "row";
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "line";
 
-    const glyphCol = document.createElement("div");
-    glyphCol.className = "column";
+    const glyphBlock = document.createElement("div");
+    glyphBlock.className = "glyph-block";
+
     line.symbols.forEach((sym, idx) => {
-      const span = document.createElement("span");
-      span.className = "glyph";
-      span.textContent = sym.glyph;
-      span.dataset.line = i;
-      span.dataset.index = idx;
-      glyphCol.appendChild(span);
+      const pair = document.createElement("div");
+      pair.className = "glyph-pair";
+      pair.dataset.line = i;
+      pair.dataset.index = idx;
+
+      const glyphSpan = document.createElement("span");
+      glyphSpan.className = "glyph";
+      glyphSpan.textContent = sym.glyph;
+
+      const translitSpan = document.createElement("span");
+      translitSpan.className = "translit";
+      translitSpan.textContent = sym.translit;
+
+      pair.appendChild(glyphSpan);
+      pair.appendChild(translitSpan);
+      glyphBlock.appendChild(pair);
     });
 
-    const translitCol = document.createElement("div");
-    translitCol.className = "column";
-    line.symbols.forEach((sym, idx) => {
-      const span = document.createElement("span");
-      span.className = "translit";
-      span.textContent = sym.translit;
-      span.dataset.line = i;
-      span.dataset.index = idx;
-      translitCol.appendChild(span);
-    });
-
-    const translationCol = document.createElement("div");
-    translationCol.className = "column translation";
+    const translationDiv = document.createElement("div");
+    translationDiv.className = "translation";
     sumerianPhrase.translation.forEach((t, tIndex) => {
       if (t.fromWords.some(w => w.line === i)) {
         const span = document.createElement("span");
         span.textContent = t.text;
         span.dataset.translationIndex = tIndex;
-        translationCol.appendChild(span);
-        translationCol.appendChild(document.createTextNode(" "));
+        translationDiv.appendChild(span);
+        translationDiv.appendChild(document.createTextNode(" "));
       }
     });
 
-    row.appendChild(glyphCol);
-    row.appendChild(translitCol);
-    row.appendChild(translationCol);
-    container.appendChild(row);
+    lineDiv.appendChild(glyphBlock);
+    lineDiv.appendChild(translationDiv);
+    container.appendChild(lineDiv);
   }
 }
 
