@@ -1,0 +1,26 @@
+[
+    {
+        "lines": [
+            {
+                "glyphs": "𒀀-𒈾 𒂍-𒀀-𒈾-𒍢-𒅕",
+                "translit": "a-na é-a-na-ṣi-ir"
+            },
+            {
+                "glyphs": "𒆠-𒉈-𒈠",
+                "translit": "qí-bí-ma"
+            },
+            {
+                "glyphs": "𒌝-𒈠 𒈾-𒀭-𒉌-𒈠",
+                "translit": "um-ma na-an-ni-ma"
+            }
+        ],
+        "translation": [
+            { "text": "Speak", "fromWords": [{"line": 1, "word": 0}] },
+            { "text": "to", "fromWords": [{"line": 0, "word": 0}] },
+            { "text": "Ea-naṣir", "fromWords": [{"line": 0, "word": 1}] },
+            { "text": "thus", "fromWords": [{"line": 2, "word": 0}] },
+            { "text": "(says)", "fromWords": [] },
+            { "text": "Nanni.", "fromWords": [{"line": 2, "word": 1}] }
+        ]
+    }
+]

@@ -33,8 +33,8 @@ function render(highlightPosition) {
                 const glyphBlock = document.createElement("div");
                 glyphBlock.className = "glyph-block";
 
-                const glyphs = glyphWords[wIndex].split(' ');
-                const translits = translitWords[wIndex].split(' ');
+                const glyphs = glyphWords[wIndex].split('-');
+                const translits = translitWords[wIndex].split('-');
 
                 if (glyphs.length != translits.length) {
                     console.error(`bad symbol combo in line ${lineIndex}, word ${wIndex}`)
@@ -179,7 +179,7 @@ async function loadSentences(filepath) {
 
 async function init() {
     // load the sample text first
-    await loadSentences('text/godkingtest.json');
+    await loadSentences('text/letter-nanni-to-eanasir.json');
 }
 
 init();
