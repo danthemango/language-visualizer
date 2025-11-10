@@ -1,6 +1,31 @@
-.line { display: flex; margin-bottom: 20px; }
-.glyph-block { display: flex; flex-direction: row; gap: 10px; }
-.glyph-pair { display: flex; flex-direction: column; align-items: center; }
-.glyph, .translit { font-size: 20px; text-align: center; }
-.translation { margin-left: 20px; white-space: nowrap; }
-.highlight { background-color: yellow; }
+.line {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.glyph-block {
+    display: flex;
+    flex-direction: row;
+    gap: 0;
+}
+
+.glyph-pair {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.glyph,
+.translit {
+    font-size: 20px;
+    text-align: center;
+}
+
+.translation {
+    margin-left: 20px;
+    white-space: nowrap;
+}
+
+.highlight {
+    background-color: yellow;
+}
