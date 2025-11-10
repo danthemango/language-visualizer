@@ -50,8 +50,15 @@ function render(highlightPosition) {
     if (!container) return;
     container.innerHTML = "";
 
-    // For each sentence, render its lines and words
+    // For each sentence, render a left column of lines/words and a right column with the sentence translation.
     sentences.forEach((sentence, sIndex) => {
+        const sentenceRow = document.createElement("div");
+        sentenceRow.className = "sentence-row";
+
+        const linesContainer = document.createElement("div");
+        linesContainer.className = "lines";
+
+        // render lines and words on the left
         sentence.lines.forEach((line, lineIndex) => {
             const lineDiv = document.createElement("div");
             lineDiv.className = "line";
@@ -84,26 +91,42 @@ function render(highlightPosition) {
                     glyphBlock.appendChild(pair);
                 });
 
-                const translationDiv = document.createElement("div");
-                translationDiv.className = "translation";
-                sentence.translation.forEach((t, tIndex) => {
-                    if (t.fromWords.some(w => w.line === lineIndex && w.word === wIndex)) {
-                        const span = document.createElement("span");
-                        span.textContent = t.text;
-                        span.dataset.sentence = sIndex;
-                        span.dataset.translationIndex = tIndex;
-                        translationDiv.appendChild(span);
-                        translationDiv.appendChild(document.createTextNode(" "));
-                    }
-                });
-
                 wordDiv.appendChild(glyphBlock);
-                wordDiv.appendChild(translationDiv);
                 lineDiv.appendChild(wordDiv);
             });
 
-            container.appendChild(lineDiv);
+            linesContainer.appendChild(lineDiv);
         });
+
+        // build the sentence-level translation on the right
+        const sentenceTrans = document.createElement("div");
+        sentenceTrans.className = "sentence-translation";
+        sentenceTrans.dataset.sentence = sIndex;
+
+        sentence.translation.forEach((t, tIndex) => {
+            const span = document.createElement("span");
+            // Capitalize the first translation piece's first letter
+            if (tIndex === 0) {
+                span.textContent = t.text.charAt(0).toUpperCase() + t.text.slice(1);
+            } else {
+                span.textContent = t.text;
+            }
+            span.dataset.sentence = sIndex;
+            span.dataset.translationIndex = tIndex;
+            span.className = "trans-piece";
+            sentenceTrans.appendChild(span);
+            // add a space between pieces
+            if (tIndex < sentence.translation.length - 1) sentenceTrans.appendChild(document.createTextNode(" "));
+        });
+        // append a terminating period if translation doesn't already end with punctuation
+        const lastText = sentenceTrans.textContent.trim();
+        if (lastText && !/[.!?]$/.test(lastText)) {
+            sentenceTrans.appendChild(document.createTextNode("."));
+        }
+
+        sentenceRow.appendChild(linesContainer);
+        sentenceRow.appendChild(sentenceTrans);
+        container.appendChild(sentenceRow);
     });
 
     // Optionally highlight a specific word after rendering

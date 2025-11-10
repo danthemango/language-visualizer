@@ -29,3 +29,27 @@
 .highlight {
     background-color: yellow;
 }
+
+/* layout for per-sentence translation on the right */
+.sentence-row {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.lines {
+    flex: 1;
+}
+
+.sentence-translation {
+    margin-left: 24px;
+    min-width: 180px;
+    white-space: nowrap;
+    align-self: center;
+    font-style: italic;
+    flex: 1;
+}
+
+.trans-piece {
+    padding: 0 2px;
+}
