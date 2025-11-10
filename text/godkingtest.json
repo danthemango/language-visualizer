@@ -2,15 +2,12 @@
     {
         "lines": [
             {
-                "words": [
-                    { "glyphs": "𒀭 𒂗", "translit": "an en" },
-                    { "glyphs": "𒆠 𒁕", "translit": "ki da" }
-                ]
+                "glyphs": "𒀭-𒂗 𒆠-𒁕",
+                "translit": "an-en ki-da"
             },
             {
-                "words": [
-                    { "glyphs": "𒀭 𒈗", "translit": "an lugal" }
-                ]
+                "glyphs": "𒀭-𒈗",
+                "translit": "an-lugal"
             }
         ],
         "translation": [

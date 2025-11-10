@@ -18,19 +18,27 @@ function render(highlightPosition) {
             const lineDiv = document.createElement("div");
             lineDiv.className = "line";
 
-            line.words.forEach((word, wIndex) => {
+            const glyphWords = line.glyphs.split(' ');
+            const translitWords = line.translit.split(' ');
+            if (glyphWords.length != translitWords.length) {
+                console.error(`bad word combo in line ${lineIndex}`)
+                alert(`bad word combo in line ${lineIndex}`)
+                return
+            }
+
+            for (let wIndex = 0; wIndex < glyphWords.length; wIndex++) {
                 const wordDiv = document.createElement("div");
                 wordDiv.className = "word";
 
                 const glyphBlock = document.createElement("div");
                 glyphBlock.className = "glyph-block";
 
-                const glyphs = word.glyphs.split(' ');
-                const translits = word.translit.split(' ');
+                const glyphs = glyphWords[wIndex].split(' ');
+                const translits = translitWords[wIndex].split(' ');
 
                 if (glyphs.length != translits.length) {
-                    console.error(`bad word combo in line ${lineIndex}, word ${wordIndex}`)
-                    alert(`bad word combo in line ${lineIndex}, word ${wordIndex}`)
+                    console.error(`bad symbol combo in line ${lineIndex}, word ${wIndex}`)
+                    alert(`bad symbol combo in line ${lineIndex}, word ${wIndex}`)
                     return
                 }
 
@@ -57,7 +65,7 @@ function render(highlightPosition) {
 
                 wordDiv.appendChild(glyphBlock);
                 lineDiv.appendChild(wordDiv);
-            });
+            }
 
             linesContainer.appendChild(lineDiv);
         });
@@ -108,7 +116,8 @@ function getPosition(index) {
         const sentence = sentences[s];
         for (let l = 0; l < sentence.lines.length; l++) {
             const line = sentence.lines[l];
-            for (let w = 0; w < line.words.length; w++) {
+            const glyphWords = line.glyphs.split(' ');
+            for (let w = 0; w < glyphWords.length; w++) {
                 if (count === index) {
                     return { sentenceIndex: s, lineIndex: l, wordIndex: w };
                 }
@@ -136,13 +145,14 @@ function nextWord() {
 function highlightCurrent(position) {
     if (!position) return;
     const sentence = sentences[position.sentenceIndex];
-    const currentWord = sentence.lines[position.lineIndex].words[position.wordIndex];
+    const glyphWords = sentence.lines[position.lineIndex].glyphs.split(' ');
+    const currentWord = glyphWords[position.wordIndex];
 
     document.querySelectorAll(".highlight").forEach(el => el.classList.remove("highlight"));
 
-    const numGlyphs = currentWord.glyphs.split(' ').length
+    const glyphs = currentWord.split('-');
     // Highlight glyph pairs for the current word
-    for (let idx = 0; idx < numGlyphs; idx++) {
+    for (let idx = 0; idx < glyphs.length; idx++) {
         document.querySelectorAll(`[data-sentence="${position.sentenceIndex}"][data-line="${position.lineIndex}"][data-word="${position.wordIndex}"][data-index="${idx}"]`)
             .forEach(el => el.classList.add("highlight"));
     }
@@ -169,7 +179,7 @@ async function loadSentences(filepath) {
 
 async function init() {
     // load the sample text first
-    await loadSentences('godkingtest.json');
+    await loadSentences('text/godkingtest.json');
 }
 
 init();
