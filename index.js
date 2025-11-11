@@ -172,7 +172,7 @@ async function loadSentences(filepath) {
     console.log(`loading ${filepath}`)
     const file = await fetch(filepath)
     const json = await file.json();
-    sentences = json;
+    sentences = json.sentences;
     console.log(sentences)
     render();
 }

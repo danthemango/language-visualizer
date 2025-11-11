@@ -1,28 +1,31 @@
-[
-    {
-        "lines": [
-            {
-                "glyphs": "𒀭-𒂗 𒆠-𒁕",
-                "translit": "an-en ki-da"
-            },
-            {
-                "glyphs": "𒀭-𒈗",
-                "translit": "an-lugal"
-            }
-        ],
-        "translation": [
-            {
-                "text": "god",
-                "fromWords": [{ "line": 0, "word": 0 }]
-            },
-            {
-                "text": "earth",
-                "fromWords": [{ "line": 0, "word": 1 }]
-            },
-            {
-                "text": "king of heaven",
-                "fromWords": [{ "line": 1, "word": 0 }]
-            }
-        ]
-    }
-]
+{
+    "sources": [],
+    "sentences": [
+        {
+            "lines": [
+                {
+                    "glyphs": "𒀭-𒂗 𒆠-𒁕",
+                    "translit": "an-en ki-da"
+                },
+                {
+                    "glyphs": "𒀭-𒈗",
+                    "translit": "an-lugal"
+                }
+            ],
+            "translation": [
+                {
+                    "text": "god",
+                    "fromWords": [{ "line": 0, "word": 0 }]
+                },
+                {
+                    "text": "earth",
+                    "fromWords": [{ "line": 0, "word": 1 }]
+                },
+                {
+                    "text": "king of heaven",
+                    "fromWords": [{ "line": 1, "word": 0 }]
+                }
+            ]
+        }
+    ]
+}

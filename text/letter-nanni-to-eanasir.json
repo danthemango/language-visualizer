@@ -1,26 +1,66 @@
-[
-    {
-        "lines": [
-            {
-                "glyphs": "𒀀-𒈾 𒂍-𒀀-𒈾-𒍢-𒅕",
-                "translit": "a-na é-a-na-ṣi-ir"
-            },
-            {
-                "glyphs": "𒆠-𒉈-𒈠",
-                "translit": "qí-bí-ma"
-            },
-            {
-                "glyphs": "𒌝-𒈠 𒈾-𒀭-𒉌-𒈠",
-                "translit": "um-ma na-an-ni-ma"
-            }
-        ],
-        "translation": [
-            { "text": "Speak", "fromWords": [{"line": 1, "word": 0}] },
-            { "text": "to", "fromWords": [{"line": 0, "word": 0}] },
-            { "text": "Ea-naṣir", "fromWords": [{"line": 0, "word": 1}] },
-            { "text": "thus", "fromWords": [{"line": 2, "word": 0}] },
-            { "text": "(says)", "fromWords": [] },
-            { "text": "Nanni.", "fromWords": [{"line": 2, "word": 1}] }
-        ]
-    }
-]
+{
+    "sources": [
+        { "url": "https://www.reddit.com/r/copypasta/comments/gsd408/complaint_tablet_to_eanasir_in_old_babylonian/" },
+        { "url": "https://archibab.fr/texte/12972" }
+    ],
+    "sentences": [
+        {
+            "lines": [
+                {
+                    "glyphs": "𒀀-𒈾 𒂍-𒀀-𒈾-𒍢-𒅕",
+                    "translit": "a-na é-a-na-ṣi-ir"
+                },
+                {
+                    "glyphs": "𒆠-𒉈-𒈠",
+                    "translit": "qí-bí-ma"
+                },
+                {
+                    "glyphs": "𒌝-𒈠 𒈾-𒀭-𒉌-𒈠",
+                    "translit": "um-ma na-an-ni-ma"
+                }
+            ],
+            "translation": [
+                { "text": "Speak", "fromWords": [{"line": 1, "word": 0}] },
+                { "text": "to", "fromWords": [{"line": 0, "word": 0}] },
+                { "text": "Ea-naṣir", "fromWords": [{"line": 0, "word": 1}] },
+                { "text": "thus", "fromWords": [{"line": 2, "word": 0}] },
+                { "text": "(says)", "fromWords": [] },
+                { "text": "Nanni.", "fromWords": [{"line": 2, "word": 1}] }
+            ]
+        },
+        {
+            "lines": [
+                {
+                    "glyphs": "𒀀-𒉡-𒌑-𒈠 𒋫-𒀠-𒇷-𒆪",
+                    "translit": "a-nu-ú-ma ta-al-li-ku"
+                },
+                {
+                    "glyphs": "𒆠-𒀀-𒄠 𒋫-𒀝-𒁉-𒄠",
+                    "translit": "ki-a-am ta-[a]q-[b]i-[a]m"
+                }
+            ],
+            "translation": [
+                { "text": "When", "fromWords": [{"line": 0, "word": 0}] },
+                { "text": "you", "fromWords": [] },
+                { "text": "went away,", "fromWords": [{"line": 0, "word": 1}] },
+                { "text": "you", "fromWords": [] },
+                { "text": "promised", "fromWords": [{"line": 1, "word": 1}] },
+                { "text": "me", "fromWords": [] },
+                { "text": "as follows,", "fromWords": [{"line": 1, "word": 0}] }
+            ]
+        },
+        {
+            "lines": [
+                {
+                    "glyphs": "𒌝-𒈠 𒀜-𒋫-𒀀-𒈠",
+                    "translit": "um-ma at-ta-a-ma"
+                }
+            ],
+            "translation": [
+                { "text": "in", "fromWords": [] },
+                { "text": "your", "fromWords": [{"line": 0, "word": 1}] },
+                { "text": "words:", "fromWords": [{"line": 0, "word": 0}] }
+            ]
+        }
+    ]
+}
