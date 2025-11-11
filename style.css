@@ -42,6 +42,7 @@
 }
 
 .sentence-translation {
+    font-size: 20px;
     margin-left: 24px;
     min-width: 180px;
     white-space: nowrap;
